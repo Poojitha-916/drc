@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .section-title { font-size: 18px; color: #0b6a55; margin: 20px 0 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; font-weight: 600; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #e1e5e9; border-radius: 10px; padding: 20px; background: #fff; transition: 0.3s; position: relative; }
+        .card:hover { border-color: #0b6a55; transform: translateY(-3px); }
+        .btn-v { background: #0b6a55; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-right: 5px; }
+        .btn-u { background: #f4b400; color: #222; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .badge { background: #e8f5e9; color: #27ae60; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; float: right; }
+    </style>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+<h2 style="color:#0b6a55;">Digital Document Vault</h2>
+
+<div class="section-title">Identification Documents</div>
+<div class="grid">
+    <div class="card"><span class="badge">Verified</span><p><b>Aadhaar Card</b></p><br><button class="btn-v">View</button><button class="btn-u">Upload</button></div>
+    <div class="card"><span class="badge">Verified</span><p><b>PAN Card</b></p><br><button class="btn-v">View</button><button class="btn-u">Upload</button></div>
+</div>
+
+<div class="section-title">Academic Documents</div>
+<div class="grid" id="academicGrid"></div>
+
+<script>
+    fetch('/api/scholar/2').then(r => r.json()).then(s => {
+        let html = `<div class="card"><span class="badge">Verified</span><p><b>Admission Letter</b></p><br><button class="btn-v">View</button><button class="btn-u">Upload</button></div>`;
+        if(s.courseCompleted) {
+            html += `<div class="card"><span class="badge">Verified</span><p><b>Course Marks Memo</b></p><br><button class="btn-v">View</button><button class="btn-u">Upload</button></div>`;
+        }
+        document.getElementById('academicGrid').innerHTML = html;
+    });
+</script>
+</body>
+</html>

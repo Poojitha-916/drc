@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; padding: 25px; background: white; }
+        .banner { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; border: 1px solid; }
+        .pass { background: #e6f3ef; color: #0b6a55; border-color: #c3e6cb; }
+        .fail { background: #ffeaea; color: #dc143c; border-color: #f5c6cb; }
+        .app-box { margin-top: 20px; display: none; }
+        select { padding: 12px; width: 300px; border: 2px solid #0b6a55; border-radius: 8px; font-weight: bold; }
+        button { background: #0b6a55; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<h2 style="color:#0b6a55; border-bottom:3px solid #f4b400; display:inline-block; margin-bottom:20px;">Service Applications</h2>
+<div id="status-banner" class="banner">Scanning eligibility...</div>
+
+<div id="apply-area" class="app-box">
+    <select id="appType">
+        <option value="">Select Application Type ▼</option>
+        <option value="Pre-talk">Apply for Pre-talk</option>
+        <option value="Extension">Ph.D Duration Extension</option>
+        <option value="Supervisor">Change of Supervisor</option>
+    </select>
+    <button onclick="alert('Submitted to Supervisor!')">Apply Now</button>
+</div>
+
+<script>
+    fetch('/api/scholar/2').then(r => r.json()).then(s => {
+        const banner = document.getElementById('status-banner');
+        const isEligible = s.noDues && s.racMeetings >= 3;
+
+        if(isEligible) {
+            banner.className = "banner pass";
+            banner.innerHTML = "✅ Verified: You meet the criteria (3 RAC Meetings & No Dues).";
+            document.getElementById('apply-area').style.display = "block";
+        } else {
+            banner.className = "banner fail";
+            banner.innerHTML = `❌ Blocked: ${s.racMeetings}/3 RAC Meetings completed. Fee Dues: ${s.noDues ? 'Cleared' : 'Pending'}.`;
+        }
+    });
+</script>
+</body>
+</html>
